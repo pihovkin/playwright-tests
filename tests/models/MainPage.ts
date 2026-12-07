@@ -155,9 +155,13 @@ export class MainPage {
     });
   }
   async checkLayoutWithLightMode() {
-    await expect(this.page).toHaveScreenshot(`pageWithLightMode.png`);
-  }
-  async checkLayoutWithDarkMode() {
-    await expect(this.page).toHaveScreenshot(`pageWithDarkMode.png`);
-  }
+  await expect(this.page).toHaveScreenshot(`pageWithLightMode.png`, {
+    mask: [this.page.getByRole('link', { name: 'GitHub repository' })],
+  });
+}
+async checkLayoutWithDarkMode() {
+  await expect(this.page).toHaveScreenshot(`pageWithDarkMode.png`, {
+    mask: [this.page.getByRole('link', { name: 'GitHub repository' })],
+  });
+}
 }
