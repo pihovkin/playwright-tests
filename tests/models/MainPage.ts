@@ -164,4 +164,11 @@ async checkLayoutWithDarkMode() {
     mask: [this.page.getByRole('link', { name: 'GitHub repository' })],
   });
 }
+  async clickDocsLink() {
+  await this.page.getByRole('link', { name: 'Docs' }).click();
+}
+async checkDocsPageOpened() {
+  await expect(this.page).toHaveURL(/\/docs\/intro$/);
+  await expect(this.page.getByRole('heading', { level: 1 })).toHaveText('Installation');
+}
 }
