@@ -4,6 +4,14 @@ import { MainPage } from '../models/MainPage';
 test.describe('тести головной сторінки', () => {
   test('Перевірка відображення елементів навігації хедера', async ({ mainPage }) => {
     await mainPage.checkElementsVisibility();
+    });
+  test('Перевірка переходу на сторінку Docs', async ({ mainPage }) => {
+  await test.step('Натискаємо на посилання Docs у хедері', async () => {
+    await mainPage.clickDocsLink();
+  });
+  await test.step('Перевірка URL і заголовка сторінки документації', async () => {
+    await mainPage.checkDocsPageOpened();
+  });
   });
   test('Перевірка назви елементів навігації хедера', async ({ mainPage }) => {
     await mainPage.checkElementsText();
